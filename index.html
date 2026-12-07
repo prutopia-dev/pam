@@ -426,6 +426,9 @@
     }
     .mobile-cta .m-club{background:var(--ink-3);color:var(--bone);border:1px solid var(--line)}
     .mobile-cta .m-enroll{background:var(--amber);color:var(--ink)}
+    .mobile-cta{gap:8px}
+    .mobile-cta a{display:flex;align-items:center;justify-content:center;padding:12px 6px;letter-spacing:.05em}
+    .mobile-cta .m-enroll{flex:1.25}
     footer{padding-bottom:96px}
   }
 </style>
@@ -750,6 +753,45 @@
   </div>
 </section>
 
+<!-- BOUTIQUE -->
+<section id="boutique" class="shop">
+  <div class="wrap">
+    <p class="eyebrow">Boutique du club</p>
+    <h2 class="section-title">Portez les couleurs <span class="amber">du PAM</span></h2>
+    <div class="shop-grid">
+      <div class="shop-visual" id="shopVisual"></div>
+      <div>
+        <p class="shop-intro">Choisissez votre modèle, la coupe et le logo imprimé dans le dos. La commande et le paiement se font ensuite en ligne sur HelloAsso.</p>
+        <div class="shop-form">
+          <div class="field">
+            <label for="shopModel">Modèle</label>
+            <select id="shopModel">
+              <option value="tshirt-coton">T-shirt coton — 14 €</option>
+              <option value="tshirt-technique">T-shirt technique — 16 €</option>
+              <option value="sweat">Sweat à capuche — 40 €</option>
+              <option value="veste">Veste zippée à capuche — 45 €</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="shopLogo">Logo dans le dos</label>
+            <select id="shopLogo"></select>
+          </div>
+          <div class="field">
+            <label>Coupe</label>
+            <div class="shop-cut" id="shopCut">
+              <button type="button" data-cut="homme" aria-pressed="true">Homme</button>
+              <button type="button" data-cut="femme" aria-pressed="false">Femme</button>
+            </div>
+          </div>
+          <div class="shop-price"><b id="shopPrice"></b><span id="shopLabel"></span></div>
+          <p class="shop-gift"><strong id="shopClub">2 € reversés au club</strong> pour cet article (2 € par T-shirt, 5 € par sweat ou veste).</p>
+          <a id="shopBuy" class="btn btn-primary" target="_blank" rel="noopener">Commander sur HelloAsso</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PREINSCRIPTION -->
 <section id="inscription" class="enroll">
   <div class="wrap enroll-grid">
@@ -790,45 +832,6 @@
   </div>
 </section>
 
-<!-- BOUTIQUE -->
-<section id="boutique" class="shop">
-  <div class="wrap">
-    <p class="eyebrow">Boutique du club</p>
-    <h2 class="section-title">Portez les couleurs <span class="amber">du PAM</span></h2>
-    <div class="shop-grid">
-      <div class="shop-visual" id="shopVisual"></div>
-      <div>
-        <p class="shop-intro">Choisissez votre modèle, la coupe et le logo imprimé dans le dos. La commande et le paiement se font ensuite en ligne sur HelloAsso.</p>
-        <div class="shop-form">
-          <div class="field">
-            <label for="shopModel">Modèle</label>
-            <select id="shopModel">
-              <option value="tshirt-coton">T-shirt coton — 14 €</option>
-              <option value="tshirt-technique">T-shirt technique — 16 €</option>
-              <option value="sweat">Sweat à capuche — 40 €</option>
-              <option value="veste">Veste zippée à capuche — 45 €</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="shopLogo">Logo dans le dos</label>
-            <select id="shopLogo"></select>
-          </div>
-          <div class="field">
-            <label>Coupe</label>
-            <div class="shop-cut" id="shopCut">
-              <button type="button" data-cut="homme" aria-pressed="true">Homme</button>
-              <button type="button" data-cut="femme" aria-pressed="false">Femme</button>
-            </div>
-          </div>
-          <div class="shop-price"><b id="shopPrice"></b><span id="shopLabel"></span></div>
-          <p class="shop-gift"><strong id="shopClub">2 € reversés au club</strong> pour cet article (2 € par T-shirt, 5 € par sweat ou veste).</p>
-          <a id="shopBuy" class="btn btn-primary" target="_blank" rel="noopener">Commander sur HelloAsso</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -845,7 +848,7 @@
       </div>
       <div>
         <h4>Le club</h4>
-        <a href="#valeurs">Nos valeurs</a><a href="#equipe">L'équipe</a><a href="#club">Le club</a><a href="#horaires">Horaires</a><a href="#inscription">Pré-inscription</a><a href="#boutique">Boutique</a>
+        <a href="#valeurs">Nos valeurs</a><a href="#equipe">L'équipe</a><a href="#club">Le club</a><a href="#horaires">Horaires</a><a href="#boutique">Boutique</a><a href="#inscription">Pré-inscription</a>
       </div>
       <div>
         <h4>Contact</h4>
@@ -3507,7 +3510,8 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
 <!-- BARRE FIXE MOBILE -->
 <div class="mobile-cta">
   <a href="#club" class="m-club">Le club</a>
-  <a href="#inscription" class="m-enroll">Pré-inscrivez-vous</a>
+  <a href="#boutique" class="m-club">Boutique</a>
+  <a href="#inscription" class="m-enroll">Pré-inscription</a>
 </div>
 
 
