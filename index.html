@@ -256,6 +256,7 @@
   .shop-form{display:flex;flex-direction:column;gap:18px}
   .shop-form select,.shop-pick select{width:100%;cursor:pointer}
   .shop-pick{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:16px}
+  .shop-pick-cut{grid-column:1/-1}
   @media(max-width:420px){.shop-pick{grid-template-columns:1fr}}
   .shop-cut{display:flex;gap:10px}
   .shop-cut button{flex:1;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;padding:12px;background:var(--ink);color:var(--bone-dim);border:1px solid var(--line);border-radius:2px;cursor:pointer;transition:.2s}
@@ -819,6 +820,13 @@
             <div class="field">
               <label for="shopLogo">Logo dans le dos</label>
               <select id="shopLogo"></select>
+            </div>
+            <div class="field shop-pick-cut">
+              <label>Coupe</label>
+              <div class="shop-cut" id="shopCut">
+                <button type="button" data-cut="homme" aria-pressed="true">Homme</button>
+                <button type="button" data-cut="femme" aria-pressed="false">Femme</button>
+              </div>
             </div>
         </div>
         <div class="shop-visual" id="shopVisual"></div>
@@ -1444,13 +1452,6 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
       <div>
         <p class="shop-intro">Choisissez votre modèle, la coupe et le logo imprimé dans le dos. Si vous avez un doute sur la taille, vous pouvez aller essayer au magasin <strong style="color:var(--bone)">SAVBREIZH</strong> de Plessé. La commande et le paiement se font ensuite en ligne sur HelloAsso (lien ci-dessous).</p>
         <div class="shop-form">
-          <div class="field">
-            <label>Coupe</label>
-            <div class="shop-cut" id="shopCut">
-              <button type="button" data-cut="homme" aria-pressed="true">Homme</button>
-              <button type="button" data-cut="femme" aria-pressed="false">Femme</button>
-            </div>
-          </div>
           <div class="shop-price"><b id="shopPrice"></b><span id="shopLabel"></span></div>
           <p class="shop-gift"><strong id="shopClub">2 € reversés au club</strong> pour cet article (2 € par T-shirt, 5 € par sweat ou veste).</p>
           <a id="shopBuy" class="btn btn-primary" target="_blank" rel="noopener">Commander sur HelloAsso</a>
