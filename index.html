@@ -257,6 +257,8 @@
   .shop-form select,.shop-pick select{width:100%;cursor:pointer}
   .shop-pick{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:16px}
   .shop-pick-cut{grid-column:1/-1}
+  .shop-pick [hidden]{display:none}
+  .shop-visual.is-single{aspect-ratio:1/1}
   @media(max-width:420px){.shop-pick{grid-template-columns:1fr}}
   .shop-cut{display:flex;gap:10px}
   .shop-cut button{flex:1;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;padding:12px;background:var(--ink);color:var(--bone-dim);border:1px solid var(--line);border-radius:2px;cursor:pointer;transition:.2s}
@@ -817,6 +819,7 @@
                 <option value="tshirt-technique">T-shirt technique — 16 €</option>
                 <option value="sweat">Sweat à capuche — 40 €</option>
                 <option value="veste">Veste zippée à capuche — 45 €</option>
+                <option value="broderie">Broderie gi — 10 €</option>
               </select>
             </div>
             <div class="field">
@@ -1456,7 +1459,7 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
         <p class="shop-note">* <em>La taille et le logo sont saisissables dans les options après choix du modèle.</em></p>
         <div class="shop-form">
           <div class="shop-price"><b id="shopPrice"></b><span id="shopLabel"></span></div>
-          <p class="shop-gift"><strong id="shopClub">2 € reversés au club</strong> pour cet article (2 € par T-shirt, 5 € par sweat ou veste).</p>
+          <p class="shop-gift"><strong id="shopClub">2 € reversés au club</strong> pour cet article (2 € par T-shirt ou broderie, 5 € par sweat ou veste).</p>
           <a id="shopBuy" class="btn btn-primary" target="_blank" rel="noopener">Commander sur HelloAsso</a>
         </div>
       </div>
@@ -4156,7 +4159,9 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
     'tshirt-coton':     {name:'T-shirt coton',          price:14, club:2, img:'tshirt'},
     'tshirt-technique': {name:'T-shirt technique',      price:16, club:2, img:'tshirt'},
     'sweat':            {name:'Sweat à capuche',        price:40, club:5, img:'sweat'},
-    'veste':            {name:'Veste zippée à capuche', price:45, club:5, img:'veste'}
+    'veste':            {name:'Veste zippée à capuche', price:45, club:5, img:'veste'},
+    // single : article sans choix de logo ni de coupe (une seule photo)
+    'broderie':         {name:'Broderie gi',            price:10, club:2, single:'broderie-gi.jpg'}
   };
   // visible:false = logo préparé mais pas encore proposé sur le site.
   // Aperçu avant validation : ajouter ?apercu=panda à l'adresse du site.
@@ -4190,6 +4195,14 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
     var m=MODELS[sm.value], lg=sl.value;
     pr.textContent=m.price+' €';
     club.textContent=m.club+' € reversés au club';
+    sl.closest('.field').hidden=!!m.single; cutBox.closest('.field').hidden=!!m.single;
+    vis.classList.toggle('is-single',!!m.single);
+    if(m.single){
+      lb.textContent=m.name;
+      img.src=IMG_DIR+m.single;
+      img.alt=m.name+' : logo du club brodé sur la manche du kimono';
+      return;
+    }
     lb.textContent=m.name+' '+cut+' · logo '+names[lg];
     img.src=IMG_DIR+m.img+'-'+cut+'-'+lg+'.jpg';
     img.alt=m.name+' '+cut+', logo '+names[lg]+' dans le dos (vue de face et de dos)';
