@@ -4184,7 +4184,9 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
     {id:'loup',    name:'Loup',    visible:true},
     {id:'ours',    name:'Ours',    visible:true},
     {id:'corbeau', name:'Corbeau', visible:true},
-    {id:'panda',   name:'Panda',   visible:true}
+    {id:'panda',   name:'Panda',   visible:true},
+    // only:'femme' = logo proposé uniquement en coupe femme (choix Homme/Femme masqué)
+    {id:'mante',   name:'Mante',   visible:true, only:'femme'}
   ];
   // Photos : assets/boutique/<tshirt|sweat|veste>-<homme|femme>-<logo>.jpg
   var IMG_DIR = 'assets/boutique/';
@@ -4192,9 +4194,9 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
   var sm=document.getElementById('shopModel'), sl=document.getElementById('shopLogo'),
       vis=document.getElementById('shopVisual'), pr=document.getElementById('shopPrice'),
       lb=document.getElementById('shopLabel'), club=document.getElementById('shopClub'), buy=document.getElementById('shopBuy'),
-      cutBox=document.getElementById('shopCut'), cut='homme', names={};
+      cutBox=document.getElementById('shopCut'), cut='homme', names={}, onlyCut={};
   LOGOS.forEach(function(l){
-    names[l.id]=l.name;
+    names[l.id]=l.name; if(l.only) onlyCut[l.id]=l.only;
     if(l.visible || preview===l.id){
       var o=document.createElement('option'); o.value=l.id; o.textContent=l.name; sl.appendChild(o);
     }
@@ -4217,9 +4219,11 @@ m-7220 -37 c0 -7 3 -30 6 -50 l7 -38 -40 0 c-73 0 -82 43 -17 81 36 21 44 23
       img.alt=m.name+' : logo du club brodé sur la manche du kimono';
       return;
     }
-    lb.textContent=m.name+' '+cut+' · logo '+names[lg];
-    img.src=IMG_DIR+m.img+'-'+cut+'-'+lg+'.jpg';
-    img.alt=m.name+' '+cut+', logo '+names[lg]+' dans le dos (vue de face et de dos)';
+    var forced=onlyCut[lg]; cutBox.closest('.field').hidden=!!forced;
+    var c=forced||cut;
+    lb.textContent=m.name+' '+c+' · logo '+names[lg];
+    img.src=IMG_DIR+m.img+'-'+c+'-'+lg+'.jpg';
+    img.alt=m.name+' '+c+', logo '+names[lg]+' dans le dos (vue de face et de dos)';
   }
   cutBox.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
